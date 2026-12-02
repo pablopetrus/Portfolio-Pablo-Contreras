@@ -22,7 +22,7 @@
     .places{display:grid;gap:18vh}
     .place{min-height:84vh;display:grid;grid-template-rows:auto 1fr;gap:18px;scroll-margin-top:24px}
     .label{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.label span:last-child{color:var(--muted);letter-spacing:.02em;text-transform:none}
-    .photo{width:100%;height:min(72vh,820px);object-fit:cover;display:block;border-radius:3px;background:#f5f5f5}
+    .photo{width:min(100%,860px);height:min(78vh,900px);margin:0 auto;object-fit:cover;display:block;border-radius:3px;background:#f5f5f5}
     .portrait{object-position:center 38%}.berlin{object-position:center 44%}.london{object-position:center 38%}.portugal{object-position:center top}
     #portugal .photo{width:min(100%,520px);height:min(84vh,900px);margin:0 auto;object-fit:contain;background:#0b0b0b}
     .upcoming{height:min(72vh,820px);display:grid;place-items:center;border:1px solid var(--line);background:linear-gradient(135deg,#fafafa,#f0f0f0);position:relative;overflow:hidden}
@@ -38,7 +38,7 @@
 <body>
   <main class="deck">
     <header class="top"><a class="brand" href="/">PABLO<span>/</span></a><a class="back" href="/">Portfolio</a></header>
-    <section class="intro" aria-labelledby="page-title"><p class="kicker">Presentación</p><h1 id="page-title">Pablo<br>Contreras</h1><div class="intro-meta"><span class="dot" aria-hidden="true"></span><span>IA · producto · estrategia</span></div></section>
+    <section class="intro" aria-labelledby="page-title"><p class="kicker">Presentación</p><h1 id="page-title">Pablo<br>Contreras</h1><div class="intro-meta"><span class="dot" aria-hidden="true"></span><span>Informática + ADE</span></div></section>
     <section class="places" aria-label="Experiencias internacionales">
       <article class="place" id="berlin"><div class="label"><span>01</span><span>Berlín, Alemania</span></div><img class="photo berlin" src="/presentacion/berlin.png" alt="Pablo frente al Reichstag en Berlín" loading="eager"></article>
       <article class="place" id="portugal"><div class="label"><span>02</span><span>Portugal</span></div><img class="photo portugal" src="/presentacion/portugal.png" alt="Equipo en Portugal" loading="lazy"></article>
