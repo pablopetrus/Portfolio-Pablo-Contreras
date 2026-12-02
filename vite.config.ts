@@ -24,6 +24,7 @@ export default defineConfig({
         starterKit: path.resolve(__dirname, 'starter-kit.html'),
         recursos: path.resolve(__dirname, 'recursos.html'),
         lab: path.resolve(__dirname, 'lab.html'),
+        presentacion: path.resolve(__dirname, 'presentacion.html'),
       },
     },
   },
