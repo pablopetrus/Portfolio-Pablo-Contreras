@@ -8,7 +8,8 @@ async function generateOnepageCV() {
     });
     const page = await browser.newPage();
 
-    const filePath = path.resolve(__dirname, '../onepage-cv.html');
+    const spanish = process.argv.includes('--es');
+    const filePath = path.resolve(__dirname, spanish ? '../onepage-cv-es.html' : '../onepage-cv.html');
     const fileUrl = `file://${filePath}`;
 
     await page.goto(fileUrl, { waitUntil: 'networkidle0' });
@@ -40,7 +41,7 @@ async function generateOnepageCV() {
     }
 
     await page.pdf({
-        path: path.resolve(cvDir, 'Pablo_Contreras_Onepage_CV.pdf'),
+        path: path.resolve(cvDir, spanish ? 'Pablo_Contreras_Onepage_CV_ES.pdf' : 'Pablo_Contreras_Onepage_CV.pdf'),
         format: 'A4',
         printBackground: true,
         preferCSSPageSize: true,

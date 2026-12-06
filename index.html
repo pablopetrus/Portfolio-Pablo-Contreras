@@ -144,6 +144,13 @@
         .btn-secondary:hover {
             background-color: rgba(0,0,0,0.08);
         }
+        .cv-download { position: relative; }
+        .cv-download summary { list-style: none; cursor: pointer; }
+        .cv-download summary::-webkit-details-marker { display: none; }
+        .cv-download summary::after { content: "⌄"; margin-left: .5em; }
+        .cv-options { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 100%; padding: 6px; background: #fff; border: 1px solid #e6e6e6; border-radius: 12px; box-shadow: 0 12px 30px #00000014; }
+        .cv-options a { display: block; padding: 10px 14px; color: #252525; text-decoration: none; white-space: nowrap; border-radius: 7px; }
+        .cv-options a:hover, .cv-options a:focus-visible { background: #f4f4f4; }
 
         /* HEADER & NAV */
         header {
@@ -1143,7 +1150,7 @@
 <p data-i18n="hero_desc">Computer Science + Business student (UGR). I build AI products and systems connecting technology, business and distribution.</p>
 <div class="btn-group">
 <a class="btn btn-primary" data-i18n="hero_btn_projects" href="#projects">View Projects</a>
-<a class="btn btn-secondary" data-i18n="hero_btn_cv" download="Pablo_CV.pdf" href="./cv/Pablo_Contreras_Onepage_CV.pdf">Download CV</a>
+<details class="cv-download"><summary class="btn btn-secondary" data-i18n="hero_btn_cv">Download CV</summary><div class="cv-options"><a download="Pablo_CV_English.pdf" href="/cv/Pablo_Contreras_Onepage_CV.pdf">English</a><a download="Pablo_CV_Espanol.pdf" href="/cv/Pablo_Contreras_Onepage_CV_ES.pdf">Español</a></div></details>
 </div>
 <a class="hero-linkedin" data-i18n="hero_linkedin" href="https://www.linkedin.com/in/pablocontrerasperez/" rel="noopener noreferrer" target="_blank">Find me on LinkedIn ↗</a><br/><div class="hero-proof" data-i18n="hero_proof">5M+ cumulative views · August–November 2026</div>
 </div>

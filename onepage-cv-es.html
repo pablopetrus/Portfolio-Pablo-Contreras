@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>Pablo — AI / Product / Strategy CV</title>
+<style>
+    @font-face {
+        font-family: "BrandFont";
+        src: url("fonts/brand-font(3).woff2") format("woff2"), url("public/fonts/brand-font.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+    }
+    @page { size: A4; margin: 0; }
+    :root {
+        --ink: #171717;
+        --body: #343434;
+        --muted: #62615f;
+        --accent: #e87500;
+        --accent-dark: #a64f00;
+        --accent-soft: #faf7f2;
+        --sidebar: #f7f6f3;
+        --line: #dedbd5;
+        --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+        width: 210mm;
+        min-height: 297mm;
+        background: var(--white);
+        color: var(--body);
+        font-family: "BrandFont", "Segoe UI", Arial, sans-serif;
+        font-size: 9.15pt;
+        line-height: 1.34;
+        -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: 210mm; height: 297mm; overflow: hidden; background: var(--white); }
+    .topbar {
+        height: 40mm;
+        padding: 9mm 12mm 7mm;
+        color: var(--ink);
+        background: var(--white);
+        border-bottom: 1.25pt solid var(--ink);
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 10mm;
+        align-items: end;
+    }
+    .name { font-size: 34pt; line-height: 0.96; font-weight: 800; letter-spacing: -0.05em; }
+    .name .slash, .roleline .slash { color: var(--accent); }
+    .roleline { margin-top: 5pt; font-size: 9pt; font-weight: 700; color: var(--ink); letter-spacing: 0.12em; }
+    .contact {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2.6pt;
+        font-size: 7.45pt;
+        line-height: 1.25;
+        color: var(--body);
+    }
+    .contact span, .contact a { white-space: nowrap; }
+    .contact .primary { color: var(--ink); font-weight: 650; }
+    .content { height: 257mm; display: grid; grid-template-columns: 61mm 1fr; }
+    .sidebar { background: var(--sidebar); border-right: 0.5pt solid var(--line); padding: 7mm 7mm 7mm 10mm; }
+    .main { padding: 7mm 10mm 6mm 9mm; }
+    .block { margin-bottom: 6mm; }
+    .main .block { margin-bottom: 4mm; }
+    .heading {
+        color: var(--ink);
+        font-size: 8.1pt;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding-bottom: 2.5pt;
+        margin-bottom: 4pt;
+        border-bottom: 1pt solid var(--line);
+        border-left: 2pt solid var(--accent);
+        padding-left: 4pt;
+    }
+    .summary {
+        color: var(--ink);
+        font-size: 9.7pt;
+        line-height: 1.43;
+        padding: 9pt 10pt;
+        background: var(--accent-soft);
+        border-left: 2.5pt solid var(--accent);
+        border-radius: 0 4pt 4pt 0;
+    }
+    .summary strong { color: var(--ink); font-weight: 750; }
+    .summary .metric { color: var(--accent-dark); }
+    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5pt; }
+    .highlight { min-height: 35mm; padding: 8pt; border: 0.6pt solid var(--line); border-radius: 5pt; background: #ffffff; }
+    .highlight .eyebrow {
+        color: var(--accent);
+        font-size: 7.1pt;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 5pt;
+    }
+    .highlight h3 { color: var(--ink); font-size: 9.5pt; line-height: 1.2; margin-bottom: 4pt; }
+    .highlight p { color: var(--muted); font-size: 8.15pt; line-height: 1.36; }
+    .entry { margin-bottom: 7pt; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8pt; }
+    .entry-title { color: var(--ink); font-size: 9.65pt; font-weight: 750; line-height: 1.24; }
+    .entry-title .role { color: var(--ink); }
+    .entry-date { flex: 0 0 auto; color: var(--muted); font-size: 7.7pt; font-weight: 650; white-space: nowrap; }
+    .entry-sub { color: var(--muted); font-size: 8.1pt; font-weight: 600; margin: 1pt 0 2pt; }
+    ul { list-style: none; }
+    .bullets li { position: relative; padding-left: 8pt; margin-bottom: 1.5pt; font-size: 8.45pt; line-height: 1.34; }
+    .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4pt;
+        width: 3pt;
+        height: 3pt;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .side-list li { padding: 3.5pt 0; border-bottom: 0.5pt solid var(--line); font-size: 8.35pt; line-height: 1.34; }
+    .side-list li:last-child { border-bottom: 0; }
+    .side-list strong { display: block; color: var(--ink); font-weight: 750; }
+    .side-list span { color: var(--muted); }
+    .credential-row { display: flex; flex-wrap: wrap; gap: 1pt 5pt; margin-bottom: 3pt; font-size: 8.2pt; line-height: 1.3; }
+    .credential-row strong { color: var(--ink); font-weight: 750; }
+    .credential-row span { color: var(--muted); }
+    .credential-row a { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 1pt; }
+    .skill-group { margin-bottom: 5pt; }
+    .skill-group strong { display: block; color: var(--ink); font-size: 8.1pt; margin-bottom: 1pt; }
+    .skill-group p { color: var(--muted); font-size: 7.9pt; line-height: 1.36; }
+    .language { display: flex; justify-content: space-between; gap: 4pt; padding: 3pt 0; border-bottom: 0.5pt solid var(--line); }
+    .language strong { color: var(--ink); }
+    .language span { color: var(--muted); text-align: right; font-size: 7.85pt; }
+    .compact-note { color: var(--muted); font-size: 7.9pt; line-height: 1.36; }
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>.main .block{margin-bottom:2.5mm}.entry{margin-bottom:4pt}.bullets li{font-size:7.8pt;line-height:1.23}.highlight p{font-size:7.8pt}.summary{font-size:9pt;line-height:1.3}.sidebar .block{margin-bottom:4mm}.side-list li{padding:2.7pt 0;font-size:8pt}</style></head>
+<body>
+<div class="page">
+<header class="topbar">
+<div><div class="name">PABLO<span class="slash">/</span></div><div class="roleline">AI <span class="slash">/</span> PRODUCT <span class="slash">/</span> STRATEGY</div></div>
+<div class="contact"><a class="primary" href="mailto:pablo@pablopetrus.com">pablo@pablopetrus.com</a><a href="https://www.linkedin.com/in/pablocontrerasperez/">linkedin.com/in/pablocontrerasperez</a><a href="https://github.com/pablopetrus">github.com/pablopetrus</a><a href="https://pablopetrus.com">pablopetrus.com</a></div>
+</header>
+<div class="content">
+<aside class="sidebar">
+<section class="block"><h2 class="heading">Formación</h2><ul class="side-list">
+<li><strong>Universidad de Granada</strong><span>Doble grado en Ingeniería Informática + ADE</span><br/><span>2025 – actualidad</span></li>
+<li><strong>Distinciones UGR</strong><span>Matrículas de honor: Álgebra Lineal (9,8/10) y Economía Política (9,3/10). Mejores notas: Cálculo y Fundamentos de Programación.</span></li>
+<li><strong>IES Padre Suárez</strong><span>Bachillerato de Ciencias y Tecnología · 9.1/10</span></li></ul></section>
+<section class="block"><h2 class="heading">Idiomas</h2><div class="language"><strong>Español</strong><span>Nativo</span></div><div class="language"><strong>Inglés</strong><span>TOEFL iBT 110/120</span></div><div class="language"><strong>Francés</strong><span>Básico</span></div></section>
+<section class="block"><h2 class="heading">Herramientas</h2><div class="skill-group"><strong>Programación e IA</strong><p>Python · C++ · JavaScript · Librerías Python (NumPy, pandas, scikit-learn) · Orquestación de LLM</p></div><div class="skill-group"><strong>Automatización y ejecución</strong><p>OpenAI APIs · Claude Code · Make · n8n · Apps Script · GHL · Git</p></div><div class="skill-group"><strong>Producto y ventas</strong><p>Enfoque en ROI · Venta a puerta fría · Clientes · Delegación operativa</p></div></section>
+<section class="block"><h2 class="heading">Comunidades</h2><ul class="side-list"><li><strong>Arqus Ambassador</strong><span>Alianza Universitaria Europea</span></li><li><strong>GDG Granada</strong><span>Organización de eventos</span></li><li><strong>Granada Tech Organizers</strong></li><li><strong>UGR Emprendedora</strong><span>Exmentor de emprendedores y startups</span></li></ul></section>
+<section class="block"><h2 class="heading">Cursos</h2><ul class="side-list"><li><strong>Wharton · University of Pennsylvania</strong><span><a href="https://www.coursera.org/account/accomplishments/verify/0W4054KP9A60">Improving Communication Skills</a> · Sep 2026</span></li><li><strong>Talento Emprendedor UGR</strong><span>150 horas · 6 ECTS</span></li></ul></section>
+</aside>
+<main class="main">
+<section class="block"><div class="summary">Estudiante de Ingeniería Informática + ADE. Construyo productos y sistemas de IA que conectan tecnología, negocio y distribución. <strong class="metric">Más de 5 M de visualizaciones acumuladas</strong> con sistemas de contenido impulsados por IA, agosto–noviembre de 2026.</div></section>
+<section class="block"><h2 class="heading">Impacto destacado</h2><div class="highlight-grid">
+<article class="highlight"><div class="eyebrow">NASA Space Apps 2026</div><h3>Ganadores: mejor solución de IA · 2.º global</h3><p>El equipo obtuvo dos de los cuatro premios entre más de 60 participantes.</p></article>
+<article class="highlight"><div class="eyebrow">GenAI Arena 2026</div><h3>Ganadores · GenAI Arena by SIDN</h3><p>Optimización publicitaria predictiva. Ahorro potencial estimado de ~12.000 €/mes. Premio del público.</p></article>
+<article class="highlight"><div class="eyebrow">Clientes</div><h3>Primer cliente de automatización con IA a los 16</h3><p>De entender la necesidad del cliente a definir, construir y entregar automatizaciones.</p></article>
+</div></section>
+<section class="block"><h2 class="heading">Experiencia y proyectos</h2>
+<article class="entry"><div class="entry-head"><div class="entry-title">Sistemas de contenido con IA</div><div class="entry-date">Ago 2026 – actualidad</div></div><ul class="bullets"><li>Producción, distribución y estrategia de contenido con IA; más de 5 M de visualizaciones acumuladas hasta noviembre de 2026.</li></ul></article>
+<article class="entry"><div class="entry-title">Marswalk Planner · NASA Space Apps</div><ul class="bullets"><li>Solución en equipo para rutas de exploración marciana con datos del terreno, restricciones de misión y agentes de IA. Aporté visión de producto, protocolo entre agentes y presentación científica y de negocio.</li></ul></article>
+<article class="entry"><div class="entry-title">GenAI Arena · SIDN</div><ul class="bullets"><li>Python, pandas, NumPy, scikit-learn and ARIMA; integración backend, documentación técnica, validación y presentación. <a href="https://en-clase.ideal.es/universitarios-demuestran-que-pueden-trabajar-sobre-retos-reales-junto-a-empresas-tecnologicas-de-granada-con-ayuda-de-la-ia/">Artículo en IDEAL En Clase ↗</a></li></ul></article>
+<article class="entry"><div class="entry-title">Andaluz.ia · Cofundador técnico</div><ul class="bullets"><li>Infraestructura de IA y desarrollo de producto. Seleccionados y becados para el BIP de la Universidade do Minho (Portugal): emprendimiento y colaboración internacional.</li></ul></article>
+<article class="entry"><div class="entry-title">Primeros clientes · Canal Online SL y otros</div><ul class="bullets"><li>Comunicación con clientes, definición de proyectos y entrega de automatizaciones de contenido e integraciones CRM.</li></ul></article>
+</section>
+<section class="block"><h2 class="heading">Programas y reconocimientos</h2><ul class="bullets">
+<li>Seleccionado y becado: BIP Portugal; United in Curiosity, Poland; Thinkathon, Leipzig (2026).</li>
+<li>Asistencia a London Tech Week 2026 y visita a Imperial College London.</li><li>Ideas Factory: cerré personalmente cinco ventas a puerta fría durante el hackatón, continué la prospección varias semanas y volví al año siguiente como mentor.</li><li>Web SEO de impresoras: unas 8.700 visitas orgánicas mensuales históricas.</li>
+<li>Talent Land Spain 2026 · ponente más joven. Asistente en 2024; becado en 2025.</li>
+<li>Recapacicla Ideathon · tercer premio. Nestlé International Skillathon 2025 · participante.</li>
+</ul></section>
+<section class="block"><h2 class="heading">Stanford University · Cursos</h2>
+<div class="credential-row"><strong>The AI Awakening: Implications for the Economy and Society</strong><span>Oct 2026</span><a href="https://www.coursera.org/account/accomplishments/verify/99YA9N25CMOS">Credencial ↗</a></div>
+<div class="credential-row"><strong>Introduction to Statistics</strong><span>Oct 2026</span><a href="https://www.coursera.org/account/accomplishments/verify/67OT3WRXM8FC">Credencial ↗</a></div></section>
+</main></div></div>
+</body>
+</html>
