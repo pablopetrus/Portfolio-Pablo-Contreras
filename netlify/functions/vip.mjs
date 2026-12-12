@@ -209,6 +209,30 @@ export const handler = async (event) => {
     );
   }
 
+  if (event.httpMethod === 'POST') {
+    const submitted = new URLSearchParams(event.body || '').get('password') || '';
+    if (equal(submitted, password)) {
+      const expiry = String(Date.now() + 24 * 60 * 60 * 1000);
+      return {
+        statusCode: 303,
+        headers: {
+          location: '/.netlify/functions/vip',
+          'set-cookie': `pablo_vip=${expiry}.${sign(expiry, secret)}; HttpOnly; Secure; SameSite=Strict; Path=/.netlify/functions/vip; Max-Age=86400`,
+          'cache-control': 'no-store',
+        },
+        body: '',
+      };
+    }
+    return loginHtml(
+      `<h1>Introducir contraseña.</h1><p>Acceso para colaboradores, clientes y gente curiosa.</p><p role="alert" style="color:#c4302b;font-weight:700">Contraseña incorrecta.</p><form method="post" action="/.netlify/functions/vip"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required><button type="submit">Entrar</button></form><small>¿No tienes la contraseña? <a href="mailto:pablo@pablopetrus.com?subject=Solicitar%20acceso%20VIP&body=Hola%20Pablo%2C%0A%0AMe%20gustar%C3%ADa%20solicitar%20acceso.%0A%0ASoy%3A%0AMi%20empresa%20o%20proyecto%3A%0A">Solicitar acceso ↗</a></small>${EASTER_EGG}`,
+      401,
+      {
+        'set-cookie':
+          'pablo_vip=; HttpOnly; Secure; SameSite=Strict; Path=/.netlify/functions/vip; Max-Age=0',
+      }
+    );
+  }
+
   const cookies = Object.fromEntries(
     (event.headers.cookie || '')
       .split(';')
@@ -234,27 +258,7 @@ export const handler = async (event) => {
     };
   }
 
-  if (event.httpMethod === 'POST') {
-    const submitted = new URLSearchParams(event.body || '').get('password') || '';
-    if (equal(submitted, password)) {
-      const expiry = String(Date.now() + 24 * 60 * 60 * 1000);
-      return {
-        statusCode: 303,
-        headers: {
-          location: '/.netlify/functions/vip',
-          'set-cookie': `pablo_vip=${expiry}.${sign(expiry, secret)}; HttpOnly; Secure; SameSite=Strict; Path=/.netlify/functions/vip; Max-Age=86400`,
-          'cache-control': 'no-store',
-        },
-        body: '',
-      };
-    }
-  }
-
-  const error =
-    event.httpMethod === 'POST'
-      ? '<p role="alert" style="color:#c4302b;font-weight:700">Contraseña incorrecta.</p>'
-      : '';
   return loginHtml(
-    `<h1>Introducir contraseña.</h1><p>Acceso para colaboradores, clientes y gente curiosa.</p>${error}<form method="post" action="/.netlify/functions/vip"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required><button type="submit">Entrar</button></form><small>¿No tienes la contraseña? <a href="mailto:pablo@pablopetrus.com?subject=Solicitar%20acceso%20VIP&body=Hola%20Pablo%2C%0A%0AMe%20gustar%C3%ADa%20solicitar%20acceso.%0A%0ASoy%3A%0AMi%20empresa%20o%20proyecto%3A%0A">Solicitar acceso ↗</a></small>${EASTER_EGG}`
+    `<h1>Introducir contraseña.</h1><p>Acceso para colaboradores, clientes y gente curiosa.</p><form method="post" action="/.netlify/functions/vip"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required><button type="submit">Entrar</button></form><small>¿No tienes la contraseña? <a href="mailto:pablo@pablopetrus.com?subject=Solicitar%20acceso%20VIP&body=Hola%20Pablo%2C%0A%0AMe%20gustar%C3%ADa%20solicitar%20acceso.%0A%0ASoy%3A%0AMi%20empresa%20o%20proyecto%3A%0A">Solicitar acceso ↗</a></small>${EASTER_EGG}`
   );
 };
