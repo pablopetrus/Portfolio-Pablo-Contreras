@@ -4,12 +4,12 @@
 
 [[redirects]]
   from = "/vip"
-  to = "/.netlify/functions/vip"
+  to = "/vip.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/vip/"
-  to = "/.netlify/functions/vip"
+  to = "/vip.html"
   status = 200
   force = true

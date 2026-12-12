@@ -349,6 +349,7 @@ summary:focus-visible {
   margin-bottom: 12px;
 }
   .starter-offer{display:block;text-decoration:none;cursor:pointer;background:#171717;color:#fff;padding:26px 30px;border-radius:22px;max-width:520px;margin-top:28px}.starter-offer small{display:block;color:#c5bcb1;font-size:.78rem}.starter-offer .offer-value{font-size:1.5rem;color:#c5bcb1;display:block;margin:8px 0}.starter-offer strong{display:block;font-size:clamp(2.5rem,6vw,4rem);line-height:1.1;color:#ff922e}.call-panel{margin:60px 0 30px;padding:clamp(26px,6vw,64px);background:#f5f5f5;border-radius:30px;text-align:center}.call-panel h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;margin:12px auto 24px;max-width:650px}.call-panel a{display:inline-block;padding:15px 24px;border-radius:99px;background:#171717;color:#fff;text-decoration:none;font-weight:650}.call-panel p{max-width:550px;margin:0 auto 24px}
+  .starter-offer{transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 12px 30px #00000014}.starter-offer:hover,.starter-offer:focus-visible{transform:translateY(-3px);box-shadow:0 18px 38px #00000026}.starter-offer .offer-action{display:inline-flex;margin-top:18px;padding:11px 16px;border-radius:999px;background:#fff;color:#171717;font-size:.9rem;font-weight:700}
   #agent-security-review .disclosure-body > details.section{margin:24px 0 0 22px;padding:12px 18px;border-left:2px solid #e87500;background:#fafafa;border-radius:0 12px 12px 0}
   #agent-security-review .disclosure-body > details.section h2{font-size:1rem;line-height:1.4;font-weight:600}
 </style>
@@ -379,65 +380,35 @@ summary:focus-visible {
 </nav>
 </header>
 <div class="hero">
-<p class="eyebrow" data-en="SHERPA OS STARTER · FREE · MIT" data-es="SHERPA OS STARTER · GRATIS · MIT">
-     SHERPA OS STARTER · FREE · MIT
-    </p>
-<h1 data-en="AI Agent Workspace" data-es="Sistema de trabajo con agentes de IA">
-     AI Agent Workspace
-    </h1>
-<p class="lead" data-en="Choose meaningful work, execute with an agent, verify the outcome and keep the context so you can pick up where you left off. A free Markdown workspace and a practical guide." data-es="Elige una tarea que importe, ejecuta con un agente, comprueba el resultado y conserva el contexto para no empezar de cero mañana. Un sistema gratuito de archivos Markdown y una guía práctica.">
-     Choose meaningful work, execute with an agent, verify the outcome and keep the context so you can pick up where you left off. A free Markdown workspace and a practical guide.
-    </p>
-<a class="starter-offer" href="/starter-kit"><small data-en="ESTIMATED VALUE" data-es="VALOR ESTIMADO">ESTIMATED VALUE</small><s class="offer-value">397 €</s><strong data-en="Yours, free." data-es="Para ti, gratis.">Yours, free.</strong><small data-en="Starter + guide. No signup required." data-es="Starter + guía. Sin registro.">Starter + guide. No signup required.</small><small data-en="Open the Starter Kit ↗" data-es="Abrir el Starter Kit ↗">Open the Starter Kit ↗</small></a>
+<h1 data-en="Resources to put AI to work." data-es="Recursos para poner la IA a trabajar.">Resources to put AI to work.</h1>
+<a class="starter-offer" href="/starter-kit"><small data-en="FREE AI AGENT WORKSPACE" data-es="SISTEMA GRATUITO PARA AGENTES DE IA">FREE AI AGENT WORKSPACE</small><s class="offer-value">397 €</s><strong data-en="Free." data-es="Gratis.">Free.</strong><span class="offer-action" data-en="Open the Starter Kit →" data-es="Abrir el Starter Kit →">Open the Starter Kit →</span></a>
 </div>
 <p class="eyebrow" data-en="AGENT SECURITY REVIEW · FREE · MIT" data-es="AGENT SECURITY REVIEW · GRATIS · MIT">AGENT SECURITY REVIEW · FREE · MIT</p><details class="section" id="agent-security-review">
 <summary>
 <h2 data-en="Agent Security Review" data-es="Seguridad de agentes">Agent Security Review</h2>
 </summary>
 <div class="disclosure-body">
-<p data-en="A small open skill to review excessive permissions, exposed secrets, external integrations, dangerous tools and sensitive operations—and identify where human review is needed." data-es="Una skill abierta y pequeña para revisar permisos excesivos, secretos expuestos, integraciones externas, herramientas peligrosas y operaciones sensibles, e identificar dónde hace falta revisión humana.">
-      A small open skill to review excessive permissions, exposed secrets, external integrations, dangerous tools and sensitive operations—and identify where human review is needed.
+<p data-en="An open skill that checks where your AI agent has too much access or needs human review." data-es="Una skill abierta que detecta dónde tu agente de IA tiene demasiado acceso o necesita revisión humana.">
+      An open skill that checks where your AI agent has too much access or needs human review.
      </p>
 <a class="resource-link" data-en="Get Agent Security Review on GitHub ↗" data-es="Obtener Agent Security Review en GitHub ↗" href="https://github.com/pablopetrus/agent-security-review">
       Get Agent Security Review on GitHub ↗
      </a>
-<p data-en="Start with a read-only review. Ask your agent to read the published SKILL.md, inspect its current permissions and report risks before making changes." data-es="Empieza con una revisión en modo lectura. Pide al agente que lea el SKILL.md publicado, compruebe sus permisos actuales e informe de los riesgos antes de hacer cambios.">
-      Start with a read-only review. Ask your agent to read the published SKILL.md, inspect its current permissions and report risks before making changes.
-     </p>
-<h3 data-en="Optional local install" data-es="Instalación local opcional">
-      Optional local install
-     </h3>
-<p class="code-block" data-en="Copy skills/agent-security-review/ from the repository into .agents/skills/agent-security-review/ in your project, then ask your agent to use that skill." data-es="Copia skills/agent-security-review/ del repositorio a .agents/skills/agent-security-review/ en tu proyecto y pide al agente que utilice esa skill.">
-      Copy skills/agent-security-review/ from the repository into .agents/skills/agent-security-review/ in your project, then ask your agent to use that skill.
-     </p>
-<a data-en="Read the full usage instructions ↗" data-es="Leer las instrucciones completas ↗" href="https://github.com/pablopetrus/agent-security-review#readme">
-      Read the full usage instructions ↗
-     </a>
-<details class="section">
-<summary>
-<h2 data-en="Check the result. Keep control." data-es="Comprueba el resultado. Mantén el control.">
-      Check the result. Keep control.
-     </h2>
-</summary>
-<div class="disclosure-body">
-<p class="note" data-en="These resources help you work with more care; they do not guarantee complete security or perfect autonomy. Keep permissions narrow, check sources, and review sensitive actions before executing them." data-es="Estos recursos ayudan a trabajar con más criterio; no garantizan seguridad completa ni autonomía perfecta. Limita los permisos, contrasta las fuentes y revisa las acciones sensibles antes de ejecutarlas.">
-      These resources help you work with more care; they do not guarantee complete security or perfect autonomy. Keep permissions narrow, check sources, and review sensitive actions before executing them.
-     </p>
 </div>
-</details></div>
 </details>
 <p class="eyebrow" data-en="PRODUCT DEMO · INTERACTIVE" data-es="DEMO DE PRODUCTO · INTERACTIVA">PRODUCT DEMO · INTERACTIVE</p><details class="section product-demo" id="product-demo"><summary><h2 data-en="Explore the Business graph." data-es="Explora el Business graph.">
      Explore the Business graph.
     </h2></summary><div class="disclosure-body">
-<p data-en="An interactive visual demo, separate from the Starter walkthrough." data-es="Una demo visual interactiva, independiente del recorrido del Starter.">
-     An interactive visual demo, separate from the Starter walkthrough.
+<p data-en="A look inside a business system: how its parts connect and where decisions happen." data-es="Así se ve un sistema de negocio por dentro: cómo se conectan sus partes y dónde se toman decisiones.">
+     A look inside a business system: how its parts connect and where decisions happen.
     </p>
 <a class="resource-link" data-en="Open product demo ↗" data-es="Abrir demo de producto ↗" href="/lab">
      Open product demo ↗
     </a>
 </div></details>
 <section aria-labelledby="call-heading" class="call-panel"><p class="eyebrow" data-en="FROM IDEAS TO USEFUL SYSTEMS" data-es="DE LA IDEA A UN SISTEMA ÚTIL">FROM IDEAS TO USEFUL SYSTEMS</p><h2 data-en="Let’s book a call." data-es="Agendemos una llamada." id="call-heading">Let’s book a call.</h2><p data-en="Have a project in mind? Tell me what you want to build." data-es="¿Tienes un proyecto en mente? Cuéntame qué quieres construir.">Have a project in mind? Tell me what you want to build.</p><a data-en="Email me to book a call ↗" data-es="Escríbeme para agendar ↗" href="mailto:pablo@pablopetrus.com?subject=Agendar%20una%20llamada&amp;body=Hola%20Pablo%2C%0A%0AMe%20encantar%C3%ADa%20agendar%20una%20llamada.%0A%0AMe%20llamo%3A%20%0AMi%20proyecto%20o%20empresa%3A%20%0AMe%20gustar%C3%ADa%20hablar%20sobre%3A%20%0AMi%20disponibilidad%3A%20%0A%0A%C2%A1Gracias%21">Email me to book a call ↗</a></section>
-<section class="call-panel" aria-labelledby="acquire-heading"><p class="eyebrow">SHERPA MEDIA</p><h2 id="acquire-heading" data-en="Interested in acquiring the system?" data-es="¿Te interesa adquirir el sistema?">Interested in acquiring the system?</h2><p data-en="The complete content operation behind 5M+ cumulative views, with TikTok Shop monetisation. Acquisition of the system and its rights, with implementation and handover—not a licence." data-es="La operación de contenido detrás de más de 5 M de visualizaciones acumuladas, con monetización en TikTok Shop. Adquisición del sistema y sus derechos, con implementación y traspaso; no una licencia.">The complete content operation behind 5M+ cumulative views, with TikTok Shop monetisation. Acquisition of the system and its rights, with implementation and handover—not a licence.</p><a href="mailto:pablo@pablopetrus.com?subject=Adquisici%C3%B3n%20de%20Sherpa%20Media&amp;body=Hola%20Pablo%2C%0A%0AMe%20interesa%20conocer%20el%20sistema%20completo%20y%20las%20condiciones%20de%20adquisici%C3%B3n.%0A%0ASoy%3A%0AEmpresa%3A%0A" data-en="Request details ↗" data-es="Solicitar información ↗">Request details ↗</a></section>
+<section class="call-panel" aria-labelledby="vip-heading"><p class="eyebrow" data-en="PRIVATE ACCESS" data-es="ACCESO PRIVADO">PRIVATE ACCESS</p><h2 id="vip-heading" data-en="For clients and collaborators." data-es="Para clientes y colaboradores.">For clients and collaborators.</h2><p data-en="Already have a password? Enter the private area. Otherwise, request access." data-es="¿Ya tienes contraseña? Entra en la zona privada. Si no, solicita acceso.">Already have a password? Enter the private area. Otherwise, request access.</p><a href="/vip.html" data-en="Enter password ↗" data-es="Introducir contraseña ↗">Enter password ↗</a></section>
+<section class="call-panel" aria-labelledby="acquire-heading"><p class="eyebrow" data-en="CONTENT SYSTEM" data-es="SISTEMA DE CONTENIDO">CONTENT SYSTEM</p><h2 id="acquire-heading" data-en="Interested in acquiring the content system?" data-es="¿Te interesa adquirir el sistema de contenido?">Interested in acquiring the content system?</h2><p data-en="The complete system behind 20M+ views across accounts built with partners, with automated TikTok Shop monetisation. Acquisition of the system and its rights, with implementation and handover—not a licence." data-es="El sistema completo detrás de más de 20 M de visualizaciones entre cuentas creadas con socios, con monetización automatizada en TikTok Shop. Adquisición del sistema y sus derechos, con implementación y traspaso; no una licencia.">The complete system behind 20M+ views across accounts built with partners, with automated TikTok Shop monetisation. Acquisition of the system and its rights, with implementation and handover—not a licence.</p><a href="mailto:pablo@pablopetrus.com?subject=Adquisici%C3%B3n%20del%20sistema%20de%20contenido&amp;body=Hola%20Pablo%2C%0A%0AMe%20interesa%20conocer%20el%20sistema%20completo%20y%20las%20condiciones%20de%20adquisici%C3%B3n.%0A%0ASoy%3A%0AEmpresa%3A%0A" data-en="Request details ↗" data-es="Solicitar información ↗">Request details ↗</a></section>
 <footer>
 <a data-en="Back to portfolio ↗" data-es="Volver al portfolio ↗" href="/">
      Back to portfolio ↗

@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Pablo · AI, product and strategy. Applied AI projects, public code and free resources." name="description"/>
-<title>Pablo · AI / Business Strategy</title>
+<title>Pablo · AI with Business Sense</title>
 <!-- Favicon -->
 <!-- Google Fonts: Inter -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -147,7 +147,10 @@
         .cv-download { position: relative; }
         .cv-download summary { list-style: none; cursor: pointer; }
         .cv-download summary::-webkit-details-marker { display: none; }
-        .cv-download summary::after { content: "⌄"; margin-left: .5em; }
+        .cv-download summary { padding: 12px 16px; gap: 0; white-space: nowrap; }
+        .cv-download summary::after { content: "▾"; font-size: .75em; margin-left: 6px; }
+        .hero .btn-group { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .hero .btn-group .cv-download { flex: 0 0 auto; }
         .cv-options { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 100%; padding: 6px; background: #fff; border: 1px solid #e6e6e6; border-radius: 12px; box-shadow: 0 12px 30px #00000014; }
         .cv-options a { display: block; padding: 10px 14px; color: #252525; text-decoration: none; white-space: nowrap; border-radius: 7px; }
         .cv-options a:hover, .cv-options a:focus-visible { background: #f4f4f4; }
@@ -259,10 +262,11 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             text-align: center;
-            padding-top: var(--nav-height);
+            padding: clamp(44px, 6vh, 72px) 20px 48px;
+            box-sizing: border-box;
             overflow: hidden;
         }
 
@@ -320,10 +324,9 @@
 
         /* Floating Toolbar Animation */
         .floating-toolbar {
-            position: absolute;
-            bottom: 15%;
-            left: 50%;
-            transform: translateX(-50%);
+            position: relative;
+            margin-top: clamp(24px, 4vh, 48px);
+            flex: 0 0 auto;
             display: flex;
             gap: 20px;
             padding: 12px 24px;
@@ -332,13 +335,7 @@
             border-radius: 999px;
             border: 1px solid rgba(0,0,0,0.05);
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            animation: floatUp 4s ease-in-out infinite alternate;
             z-index: 1;
-        }
-
-        @keyframes floatUp {
-            0% { transform: translate(-50%, 0); }
-            100% { transform: translate(-50%, -10px); }
         }
 
         /* PRINT STYLES - Ensures the PDF export looks like a clean CV */
@@ -1079,6 +1076,7 @@
 
 #btn-es { font-size:.88rem; font-weight:700; padding:6px 12px; min-width:116px; color:#252525; }
 .international-programmes .section-title { margin-bottom:30px; } .international-grid { display:grid;grid-template-columns:1.1fr 1fr;gap:38px;align-items:center; } .international-content p { line-height:1.7;margin-bottom:22px; } .international-programmes .programme-photo img { height:360px; } .course-links { display:grid;gap:18px;margin-top:22px; } .course-links a { color:#252525;text-decoration:underline;text-underline-offset:4px;line-height:1.6; } #contact .cta-section { background:#f7f7f7;border:1px solid #e8750055; } #contact .section-title { color:#252525; } #contact .btn-primary { background:#e87500;color:#171717; }
+.international-programmes > .section-subtitle { margin: 0 0 32px; text-align: left; }
 @media(max-width:700px) { .international-grid { grid-template-columns:1fr;gap:20px; } .international-programmes .programme-photo img { height:280px; } #btn-es { min-width:105px;padding:6px 8px;font-size:.82rem; } }
 
 .secondary-work{padding-top:20px;padding-bottom:30px}.secondary-work summary{cursor:pointer;font-size:1.15rem;font-weight:650;padding:18px 0;border-top:1px solid #e2e2e2}.secondary-work .project-item{padding:14px 0}.secondary-work .project-item p{font-size:.92rem;line-height:1.55;margin:7px 0}.secondary-work .work-links{margin-top:8px}
@@ -1142,13 +1140,13 @@
 <canvas id="hero-canvas"></canvas>
 <div class="hero-content">
 <h1 data-i18n="hero_name">Pablo</h1>
-<h2 data-i18n="hero_subtitle">AI / BUSINESS STRATEGY</h2>
+<h2 data-i18n="hero_subtitle">AI WITH BUSINESS SENSE</h2>
 <p data-i18n="hero_desc">Computer Science + Business student (UGR). I spot opportunities where AI can create value, shape the product and work to bring it to market.</p>
 <div class="btn-group">
 <a class="btn btn-primary" data-i18n="hero_btn_projects" href="#projects">View Projects</a>
 <details class="cv-download"><summary class="btn btn-secondary" data-i18n="hero_btn_cv">Download CV</summary><div class="cv-options"><a download="Pablo_CV_English.pdf" href="/cv/Pablo_Contreras_Onepage_CV.pdf">English CV</a><a download="Pablo_CV_Espanol.pdf" href="/cv/Pablo_Contreras_Onepage_CV_ES.pdf">CV en español</a></div></details>
 </div>
-<a class="hero-linkedin" data-i18n="hero_linkedin" href="https://www.linkedin.com/in/pablocontrerasperez/" rel="noopener noreferrer" target="_blank">Find me on LinkedIn ↗</a><br/><a class="hero-linkedin" data-i18n="hero_collabs" href="mailto:pablo@pablopetrus.com?subject=Collaboration%2C%20talk%20or%20mentoring&amp;body=Hi%20Pablo%2C%0A%0AWe%27d%20love%20to%20have%20you%20for...%0A%0AWe%20are%3A%0ADate%20and%20place%3A%0A">Collaborations, talks &amp; mentoring ↗</a><br/><div class="hero-proof" data-i18n="hero_proof">5M+ cumulative views · August–November 2026</div>
+<a class="hero-linkedin" data-i18n="hero_linkedin" href="https://www.linkedin.com/in/pablocontrerasperez/" rel="noopener noreferrer" target="_blank">Find me on LinkedIn ↗</a><br/><a class="hero-linkedin" data-i18n="hero_collabs" href="mailto:pablo@pablopetrus.com?subject=Collaboration%2C%20talk%20or%20mentoring&amp;body=Hi%20Pablo%2C%0A%0AWe%27d%20love%20to%20have%20you%20for...%0A%0AWe%20are%3A%0ADate%20and%20place%3A%0A">Collaborations, talks &amp; mentoring ↗</a><br/><div class="hero-proof" data-i18n="hero_proof">5M+ cumulative views · as of December 2026</div>
 </div>
 <!-- Floating animated toolbar deco -->
 <div aria-hidden="true" class="floating-toolbar"><span class="flow-symbol"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M9 5H7v5l-3 2 3 2v5h2m6-14h2v5l3 2-3 2v5h-2"></path></svg></span><span class="flow-symbol"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6m0 6v6M3 12h6m6 0h6"></path></svg></span><span class="flow-symbol"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m7 17 10-10M7 7h10v10"></path></svg></span></div>
@@ -1201,13 +1199,10 @@
 <div class="projects-list featured-work">
 <article class="project-item">
 <h3 data-i18n="work_content_title">AI-Powered Content Systems — 5M+ Views</h3>
-<p data-i18n="work_content_desc">Since August 2026, I have built AI-based systems for content production, distribution and strategy. Over five million cumulative views across platforms as of November 2026, and counting.</p>
-<div class="project-tags">
-<span class="project-tag">AI · Content · Distribution</span>
-</div>
+<p data-i18n="work_content_desc">AI-powered content production and distribution: over five million cumulative views across platforms as of December 2026.</p>
 </article><article class="project-item">
-<h3 data-i18n="work_genai_title">Winner · GenAI Arena Hackathon by SIDN</h3>
-<p data-i18n="work_genai_desc">Predictive advertising optimisation with Python, pandas, NumPy, scikit-learn and ARIMA. Model, backend integration, validation, technical documentation and pitch. Estimated potential savings of around €12,000/month. Audience Choice Award.</p>
+<h3 data-i18n="work_genai_title">Winner · GenAI Arena Hackathon</h3>
+<p data-i18n="work_genai_desc">I built and integrated a predictive advertising spend model. Estimated potential savings: €12,000/month.</p>
 <div class="work-links">
 <a data-i18n="link_70" href="https://credsverse.com/credentials/e8047661-3405-496e-9096-0d2059028b38" rel="noopener noreferrer" target="_blank">Award certificate ↗</a>
 </div>
@@ -1234,8 +1229,20 @@
 <h3 data-i18n="work_client_title">First AI Automation Client at 16</h3>
 <p data-i18n="work_client_desc">My first automation client at 16 was Canal Online SL, followed by work with other clients: understanding real needs, agreeing on solutions and delivering content automation. An early lesson in entrepreneurship, communication and taking responsibility for what I build.</p>
 </article>
-<article class="project-item talent-card"><div class="talent-copy"><h3 data-i18n="work_talent_title">Youngest speaker at Talent Land Spain</h3><p data-i18n="work_talent_desc">Talent Land Spain 2026 speaker on building practical leverage with AI. The room was full for my talk. From attendee in 2024 and scholarship participant in 2025 to sharing how I build and work with AI agents.</p><div class="work-links"><a href="https://drive.google.com/file/d/1lXcBcC_yKLe-V4it5StmN9K9DKpMeX5O/view" rel="noopener noreferrer" target="_blank">Talent Land 2024 ↗</a><a href="https://drive.google.com/file/d/1f6S9t4a8yTjicOYVNiWe1S7Y2im21b9O/view" rel="noopener noreferrer" target="_blank">Talent Land 2025 ↗</a></div></div><img class="talent-photo" src="/presentacion/ponente.png" alt="Pablo dando su charla en Talent Land España" loading="lazy" width="1200" height="1600"></article></div>
-</section><section class="container" id="open-source">
+<article class="project-item talent-card"><div class="talent-copy"><h3 data-i18n="work_talent_title">Youngest speaker at Talent Land Spain</h3><p data-i18n="work_talent_desc">The room was full for my talk on practical work with AI agents at Talent Land Spain 2026.</p></div><img class="talent-photo" src="/presentacion/ponente.png" alt="Pablo dando su charla en Talent Land España" loading="lazy" width="1200" height="1600"></article></div>
+</section><section class="container international-programmes" id="international"><h2 class="section-title" data-i18n="edu_international">International programmes</h2><p class="section-subtitle" data-i18n="international_intro">Projects and programmes have taken me across five countries, from talks to international teams.</p><div class="international-grid"><article class="international-content">
+<p data-i18n="edu_international_0">BIP · Selected participant and scholarship recipient at Universidade do Minho, Portugal, with Andaluz.ia.</p>
+<p data-i18n="edu_international_1">United in Curiosity · Selected participant and scholarship recipient in Wrocław and Warsaw, Poland: AI in science and research communication.</p>
+<p data-i18n="edu_international_2">Arqus Thinkathon · Selected participant and scholarship recipient in Leipzig, Germany: Europe as a Global Actor.</p>
+<p data-i18n="edu_international_3">London Tech Week 2026 · Attendance and visit to Imperial College London.</p>
+<div class="work-links">
+<a data-i18n="edu_international_link_0" href="https://arqus.ugr.es/con/semana-internacional-de-talleres-united-in-curiosity-para-estudiantes-arqus-en-la-universidad-de-breslavia/" rel="noopener noreferrer" target="_blank">United in Curiosity ↗</a>
+<a data-i18n="edu_international_link_1" href="https://arqus-alliance.eu/event/thinkathon-and-workshop-europe-as-a-global-actor-which-competences-do-we-need-in-a-world-in-crisis/" rel="noopener noreferrer" target="_blank">Thinkathon ↗</a>
+</div>
+</article><figure class="programme-photo">
+<img alt="International BIP team in Portugal" height="800" loading="lazy" src="/images/bip-portugal-2026.webp" width="1200"/>
+<figcaption data-i18n="bip_caption">The BIP team · Portugal, 2026</figcaption>
+</figure></div></section><section class="container" id="open-source">
 <div class="section-header">
 <h2 class="section-title" data-i18n="oss_title">Open Source</h2>
 </div>
@@ -1265,19 +1272,7 @@
 <div class="work-links">
 <a data-i18n="link_95" href="https://github.com/pablopetrus/Portfolio-Pablo-Contreras" rel="noopener noreferrer" target="_blank">Portfolio Source ↗</a>
 </div>
-</section><section class="container international-programmes" id="international"><h2 class="section-title" data-i18n="edu_international">International programmes</h2><div class="international-grid"><article class="international-content">
-<p data-i18n="edu_international_0">BIP · Selected participant and scholarship recipient at Universidade do Minho, Portugal, with Andaluz.ia.</p>
-<p data-i18n="edu_international_1">United in Curiosity · Selected participant and scholarship recipient in Wrocław and Warsaw, Poland: AI in science and research communication.</p>
-<p data-i18n="edu_international_2">Arqus Thinkathon · Selected participant and scholarship recipient in Leipzig, Germany: Europe as a Global Actor.</p>
-<p data-i18n="edu_international_3">London Tech Week 2026 · Attendance and visit to Imperial College London.</p>
-<div class="work-links">
-<a data-i18n="edu_international_link_0" href="https://arqus.ugr.es/con/semana-internacional-de-talleres-united-in-curiosity-para-estudiantes-arqus-en-la-universidad-de-breslavia/" rel="noopener noreferrer" target="_blank">United in Curiosity ↗</a>
-<a data-i18n="edu_international_link_1" href="https://arqus-alliance.eu/event/thinkathon-and-workshop-europe-as-a-global-actor-which-competences-do-we-need-in-a-world-in-crisis/" rel="noopener noreferrer" target="_blank">Thinkathon ↗</a>
-</div>
-</article><figure class="programme-photo">
-<img alt="International BIP team in Portugal" height="800" loading="lazy" src="/images/bip-portugal-2026.webp" width="1200"/>
-<figcaption data-i18n="bip_caption">The BIP team · Portugal, 2026</figcaption>
-</figure></div></section><section class="container" id="education">
+</section><section class="container" id="education">
 <div class="section-header">
 <h2 class="section-title" data-i18n="edu_title">Education &amp; communities</h2>
 </div>
@@ -1293,10 +1288,6 @@
 <h3 data-i18n="edu_courses">Courses &amp; certificates</h3>
 <p data-i18n="edu_courses_0">UGR Entrepreneurial Talent · 150 hours, 6 ECTS.</p>
 <p data-i18n="edu_courses_1">Nestlé International Skillathon 2025 · Participation with international teams.</p>
-<div class="work-links">
-<a data-i18n="edu_courses_link_0" href="https://drive.google.com/file/d/1MstIBI4xwvYEU-wtQnOnOMB8JhwN7EBe/view" rel="noopener noreferrer" target="_blank">UGR · Certificate ↗</a>
-<a data-i18n="edu_courses_link_1" href="https://drive.google.com/file/d/1P7elVajMrdudrw50Z806nKr7UC8-AgYZ/view" rel="noopener noreferrer" target="_blank">Nestlé · Certificate ↗</a>
-</div>
 <div class="course-links"><a data-i18n="course_ai" href="https://www.coursera.org/account/accomplishments/verify/99YA9N25CMOS" rel="noopener noreferrer" target="_blank">Stanford · The AI Awakening ↗</a><a data-i18n="course_stats" href="https://www.coursera.org/account/accomplishments/verify/67OT3WRXM8FC" rel="noopener noreferrer" target="_blank">Stanford · Introduction to Statistics ↗</a><a data-i18n="course_communication" href="https://www.coursera.org/account/accomplishments/verify/0W4054KP9A60" rel="noopener noreferrer" target="_blank">Wharton · Improving Communication Skills ↗</a></div></article>
 <article class="info-card">
 <h3 data-i18n="edu_languages">Languages &amp; communities</h3>
@@ -1304,9 +1295,6 @@
 <p data-i18n="edu_languages_1">Arqus ambassador · Support for international students and the UGR community.</p>
 <p data-i18n="edu_languages_2">GDG Granada and Granada Tech Organizers · Community and event organisation.</p>
 </article>
-</div>
-<div class="work-links">
-<a data-i18n="link_129" href="https://drive.google.com/file/d/1AmOYI26rfs1d7m1fLtQ9bW_YQ7FlmKJD/view" rel="noopener noreferrer" target="_blank">TOEFL ↗</a>
 </div>
 <p class="personal-record" data-i18n="personal_record">Away from tech: WRPF teenage bench press national record, 117.5 kg.</p>
 <p class="personal-record" data-i18n="personal_mountain" style="margin-top:8px">Aspiring mountaineer, with Mont Blanc as my next goal.</p>
@@ -1344,15 +1332,12 @@
 <article class="project-item">
 <h3 data-i18n="work_vivi_title">Ideas Factory · From participant to mentor</h3>
 <p data-i18n="work_vivi_desc">During the hackathon, I personally closed five door-to-door sales in one afternoon, then continued working with the real estate agencies and prospecting over the following weeks. The following year I returned as a mentor to projects like mine.</p>
-<div class="work-links">
-<a data-i18n="link_78" href="https://drive.google.com/file/d/1xVa9U5hUJ0lrQElYHc0AlGoGDe-rPDzm/view" rel="noopener noreferrer" target="_blank">Participation certificate ↗</a>
-</div>
 </article>
 <article class="project-item">
 <h3 data-i18n="work_seo_title">Printers website · Organic discovery</h3>
 <p data-i18n="work_seo_desc">A small website that reached around 8,700 monthly visits. Hands-on experience in technical SEO, search intent and organic acquisition.</p>
 </article>
-<article class="project-item"><h3 data-i18n="work_mentor_title">Former mentor · Entrepreneurs &amp; startups</h3><p data-i18n="work_mentor_desc">Former mentor to entrepreneurs and startups at UGR Emprendedora.</p></article><article class="project-item"><h3 data-i18n="work_recap_title">Recapacicla · 3rd prize</h3><p data-i18n="work_recap_desc">RECUP TO GO: a university recycling logistics project. I developed an evolutionary algorithm.</p><a href="https://drive.google.com/file/d/1YT-aZThZuTzeviibFt1IGiqPFZwwEaM_/view" rel="noopener noreferrer" target="_blank">Recapacicla ↗</a></article></div>
+<article class="project-item"><h3 data-i18n="work_mentor_title">Former mentor · Entrepreneurs &amp; startups</h3><p data-i18n="work_mentor_desc">Former mentor to entrepreneurs and startups at UGR Emprendedora.</p></article><article class="project-item"><h3 data-i18n="work_ideas_title">Winner · Faculty ideas competition</h3><p data-i18n="work_ideas_desc">Data project · cash prize · December 2026.</p></article><article class="project-item"><h3 data-i18n="work_recap_title">Recapacicla · 3rd prize</h3><p data-i18n="work_recap_desc">RECUP TO GO: a university recycling logistics project. I developed an evolutionary algorithm.</p></article></div>
 </details></section>
 <section class="container" id="contact">
 <div class="cta-section">
@@ -1380,7 +1365,7 @@ import './portfolio-content.js';
         lang = lang === 'es' ? 'es' : 'en';
         try { localStorage.setItem('portfolio-language', lang); } catch {}
         document.documentElement.lang = lang;
-        document.title = lang === 'es' ? 'Pablo · IA / Estrategia de negocio' : 'Pablo · AI / Business Strategy';
+        document.title = lang === 'es' ? 'Pablo · IA con sentido de negocio' : 'Pablo · AI with Business Sense';
         document.getElementById('btn-es').classList.toggle('active', lang === 'es');
         document.getElementById('btn-en').classList.toggle('active', lang === 'en');
         document.getElementById('btn-en').setAttribute('aria-pressed', String(lang === 'en'));

@@ -25,6 +25,7 @@ export default defineConfig({
         recursos: path.resolve(__dirname, 'recursos.html'),
         lab: path.resolve(__dirname, 'lab.html'),
         presentacion: path.resolve(__dirname, 'presentacion.html'),
+        vip: path.resolve(__dirname, 'vip.html'),
       },
     },
   },
