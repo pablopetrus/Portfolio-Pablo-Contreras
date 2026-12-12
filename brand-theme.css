@@ -24,7 +24,9 @@ header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e9e9e
 .language-flag{display:inline-block!important;width:22px!important;height:15px!important;object-fit:cover;border-radius:2px;flex:none}
 .lang-toggle .language-divider,.language-picker .language-divider{font:400 18px/1 Arial,sans-serif!important;color:#aaa!important;transform:none!important;letter-spacing:0!important;padding:0 1px}
 
-.floating-toolbar{display:flex!important;gap:14px!important;align-items:center;justify-content:center;background:transparent!important;border:0!important;box-shadow:none!important;padding:16px 0!important;animation:none!important;backdrop-filter:none!important}
+.floating-toolbar{display:flex!important;gap:14px!important;align-items:center;justify-content:center;background:transparent!important;border:0!important;box-shadow:none!important;margin-top:14px!important;padding:8px 0!important;animation:none!important;backdrop-filter:none!important}
+section.hero{min-height:auto!important;padding-bottom:16px!important}
+section#about{padding-top:40px!important}
 .flow-symbol{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ededed;border-radius:50%;background:#fafafa;color:#777;animation:quiet-float 8s ease-in-out infinite;will-change:transform}
 .flow-symbol svg{width:19px;height:19px}.flow-symbol:first-child{color:#252525;animation-delay:-2s}.flow-symbol:nth-child(2){animation-delay:-5s}.flow-symbol:last-child{color:#f47721;background:#fff;border-color:#f2e5da;animation-delay:-.7s}
 @keyframes quiet-float{0%,100%{transform:translateY(3px) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
