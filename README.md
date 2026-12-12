@@ -4,10 +4,13 @@ Sitio estático con Vite. `index.html` y `ig.html` comparten el contenido del CV
 
 ## Despliegue y cuentas (leer antes de publicar)
 
-- **Netlify:** el sitio `petrus-portfolio` (`pablopetrus.com`, Site ID `6f4aa7ce-4d30-4ed8-89e3-1ef462c7fb5e`) pertenece al equipo **Pablo Contreras** (`pablo-contreras-perez`). La cuenta de login es **pablo.contreras.perez@gmail.com**. **No** es `galluspetrus@gmail.com` (equipo «Petrus's team», sin acceso a este sitio) ni `aipetrusai`.
-- Comprobar con `npx netlify-cli status`. Si sale otra cuenta: `npx netlify-cli logout` y `npx netlify-cli login` (Pablo autoriza en el navegador con la cuenta de arriba). Publicar: `npm run build` y `npx netlify-cli deploy --prod --dir dist`.
-- **Créditos:** el equipo está en el plan Free (300 créditos/mes; el periodo se reinicia el día 21). Cada deploy consume créditos, incluidos los automáticos de GitHub y los commits del workflow del CV. Si un deploy sale «Skipped due to account credit usage exceeded» o la CLI devuelve `Forbidden` en `createDeploy`, no es un problema de login: hay que esperar al reinicio o que Pablo compre créditos o mejore el plan en Netlify.
-- **GitHub:** repo `pablopetrus/Portfolio-Pablo-Contreras`. Commits con el email `240355151+pablopetrus@users.noreply.github.com`; con otro email el push se rechaza por privacidad.
+- **Netlify (cuenta única activa):** el sitio `petrus-portfolio` (`pablopetrus.com`, Site ID `7e87a79c-c1d6-4949-941e-8c79ffc2ccd8`) está en el equipo **Petrus** (slug `aipetrusai`, cuenta que empieza por `aipetrusai...`).
+- **Auto-deploys desactivados (`stop_builds: true`):** los push a GitHub **no** lanzan despliegues automáticos para no quemar créditos. Trabajar en local y desplegar solo cuando Pablo lo apruebe: `npm run build` y `npx netlify-cli deploy --prod --dir dist`.
+- Comprobar siempre la sesión con `npx netlify-cli status` (debe aparecer el equipo `aipetrusai`). Si sale otra cuenta, hacer `npx netlify-cli logout` y `npx netlify-cli login`.
+- **Otras cuentas de Netlify (NO usar para el portfolio):** la cuenta `pablo-contreras-perez` ya no tiene sitios (el portfolio viejo fue eliminado) y la cuenta que empieza por `gallus...` solo tiene dos sitios residuales de otros concursos (`ermita-fatima-viznar-2027` y `granada-impact`).
+- **DNS / Dominio:** `pablopetrus.com` está gestionado en IONOS (`ui-dns`), apuntando a `petrus-portfolio.netlify.app` y a la IP estándar de Netlify.
+- **Créditos:** plan Free (300 créditos/mes, ciclo del día 1 al 31). Cada deploy a producción consume créditos (~15).
+- **GitHub:** repo `pablopetrus/Portfolio-Pablo-Contreras`. Commits con el email `240355151+pablopetrus@users.noreply.github.com`; con otro email el push se rechaza por privacidad. Ver también `CUENTAS_DEPLOY_PABLOPETRUS.md` en Drive (carpeta Sherpa).
 
 ## Desarrollo
 
