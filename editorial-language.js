@@ -24,3 +24,12 @@ document.querySelectorAll('[data-language]').forEach(button => button.addEventLi
 let preference = 'en';
 try { preference = localStorage.getItem('portfolio-language') || 'en'; } catch {}
 applyLanguage(preference);
+const promptHost = document.querySelector('[data-language-prompt="true"]');
+if (promptHost && !sessionStorage.getItem('language-prompt-seen')) {
+  const prompt = document.createElement('div');
+  prompt.className = 'language-prompt';
+  prompt.innerHTML = '<span>Prefer the English version?</span><button type="button" data-language="en">EN ↗</button><button class="prompt-close" type="button" aria-label="Dismiss">×</button>';
+  prompt.querySelector('[data-language="en"]').addEventListener('click', () => { applyLanguage('en'); prompt.remove(); sessionStorage.setItem('language-prompt-seen', '1'); });
+  prompt.querySelector('.prompt-close').addEventListener('click', () => { prompt.remove(); sessionStorage.setItem('language-prompt-seen', '1'); });
+  document.body.append(prompt);
+}

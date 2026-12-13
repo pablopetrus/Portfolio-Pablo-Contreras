@@ -5,4 +5,5 @@
 .language-picker .spanish-language[aria-pressed=true]{background:#9f4f00;color:#fff;border-color:#9f4f00}
 .language-picker button:focus-visible{outline:2px solid #e87500;outline-offset:3px}
 .editorial-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.language-prompt{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:12px;max-width:min(360px,calc(100vw - 40px));padding:12px 14px;border:1px solid #e6e1da;border-radius:14px;background:#fff;box-shadow:0 12px 30px #00000014;font:600 .78rem/1.35 Arial,sans-serif}.language-prompt button{border:0;background:#171717;color:#fff;border-radius:999px;padding:7px 10px;cursor:pointer;font:inherit}.language-prompt .prompt-close{background:transparent;color:#777;padding:4px}
 @media(max-width:560px){.editorial-actions{gap:12px}.language-picker button{padding:6px 8px}.rail{flex-wrap:wrap;gap:20px}.rail-nav{flex-wrap:wrap;gap:16px!important}}
